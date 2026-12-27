@@ -1,238 +1,271 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071321">
-  <meta name="description" content="个人工程学习资料库：STM32、数字电路、模拟电路、信号与系统及实践项目。">
-  <title>工程学习中枢 | Engineering Learning Hub</title>
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="个人工程学习工作台，整理数字电路、模拟电路、STM32、信号与系统和硬件实践。">
+  <title>工程学习工作台 · Engineering OS</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #071321;
-      --panel: #0d1d2e;
-      --panel-2: #10253a;
-      --line: rgba(148, 184, 215, .16);
-      --text: #e8f1fa;
-      --muted: #91a8bd;
-      --blue: #42b8ff;
-      --cyan: #58e0d0;
-      --purple: #9c8cff;
-      --orange: #ffb86b;
-      --green: #65d6a2;
-      --shadow: 0 18px 55px rgba(0,0,0,.25);
+      --bg:#07111f; --panel:rgba(13,29,49,.82); --panel2:#10243a;
+      --line:rgba(137,180,215,.15); --text:#e9f4ff; --muted:#8ca5bd;
+      --cyan:#54e3dc; --blue:#4daeff; --violet:#a18cff;
+      --green:#70e0ad; --amber:#ffc477; --radius:20px;
+      --shadow:0 22px 70px rgba(0,0,0,.28);
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; min-height:100vh; color:var(--text);
       background:
-        radial-gradient(ellipse at 12% 0%, rgba(33,128,190,.20), transparent 36rem),
-        radial-gradient(ellipse at 95% 18%, rgba(63,93,170,.13), transparent 32rem),
-        var(--bg);
-      font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
-      line-height: 1.6;
+        radial-gradient(ellipse at 12% -5%,rgba(36,145,192,.20),transparent 34rem),
+        radial-gradient(ellipse at 95% 20%,rgba(93,80,190,.13),transparent 31rem),
+        linear-gradient(rgba(100,160,200,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(100,160,200,.035) 1px,transparent 1px),var(--bg);
+      background-size:auto,auto,34px 34px,34px 34px,auto;
+      font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.6;
     }
-
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-    .shell { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-
-    .topbar {
-      display:flex; align-items:center; justify-content:space-between;
-      gap:16px; padding:20px 0; border-bottom:1px solid var(--line);
-    }
-
-    .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:.04em; }
-
-    .brand-mark {
-      width:38px; height:38px; display:grid; place-items:center; border-radius:12px;
-      color:#04111d; font-size:19px; font-weight:900;
-      background:linear-gradient(135deg,var(--cyan),var(--blue));
-      box-shadow:0 0 28px rgba(66,184,255,.25);
-    }
-
-    .brand small { display:block; color:var(--muted); font-size:10px; font-weight:600; letter-spacing:.18em; }
-    .top-link { color:var(--muted); font-size:13px; }
-    .top-link:hover { color:var(--cyan); }
-
-    .hero {
-      position:relative; overflow:hidden; margin:34px 0 26px; padding:clamp(26px,5vw,54px);
-      border:1px solid rgba(89,184,235,.24); border-radius:25px;
-      background:linear-gradient(115deg,rgba(15,43,67,.97),rgba(9,27,45,.88));
-      box-shadow:var(--shadow);
-    }
-
-    .hero:after {
-      content:""; position:absolute; width:340px; height:340px; right:-70px; top:-135px;
-      border:1px solid rgba(88,224,208,.18); border-radius:50%;
-      box-shadow:0 0 0 28px rgba(88,224,208,.025),0 0 0 58px rgba(88,224,208,.02);
-      pointer-events:none;
-    }
-
-    .eyebrow { color:var(--cyan); font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; }
-    h1 { max-width:700px; margin:12px 0 12px; font-size:clamp(31px,5vw,54px); line-height:1.16; letter-spacing:-.04em; }
-    .hero p { max-width:650px; margin:0; color:#b4c8da; font-size:15px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:25px; }
-
-    .btn {
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      padding:10px 16px; border:1px solid var(--line); border-radius:10px;
-      color:var(--text); background:rgba(255,255,255,.035); font-size:13px; font-weight:700;
-      transition:.2s ease;
-    }
-
-    .btn.primary { color:#04131e; border-color:transparent; background:linear-gradient(100deg,var(--cyan),var(--blue)); }
-    .btn:hover { transform:translateY(-2px); border-color:rgba(88,224,208,.5); }
-    .section-head { display:flex; align-items:end; justify-content:space-between; gap:15px; margin:34px 0 15px; }
-    .section-head h2 { margin:0; font-size:20px; letter-spacing:-.02em; }
-    .section-head p { margin:0; color:var(--muted); font-size:12px; }
-    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-
-    .card {
-      position:relative; min-height:185px; padding:19px; overflow:hidden;
-      border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(16,37,58,.96),rgba(10,27,43,.96));
-      transition:transform .2s,border-color .2s,background .2s;
-    }
-
-    .card:hover { transform:translateY(-4px); border-color:rgba(66,184,255,.48); background:linear-gradient(145deg,#12314c,#0b2034); }
-    .card:after { content:""; position:absolute; right:-26px; bottom:-42px; width:110px; height:110px; border:1px solid rgba(66,184,255,.12); border-radius:50%; }
-
-    .icon {
-      width:42px; height:42px; display:grid; place-items:center; margin-bottom:17px;
-      border-radius:12px; font-size:20px; background:rgba(66,184,255,.12); color:var(--blue);
-    }
-
-    .card:nth-child(2) .icon { color:var(--green); background:rgba(101,214,162,.11); }
-    .card:nth-child(3) .icon { color:var(--orange); background:rgba(255,184,107,.11); }
-    .card:nth-child(4) .icon { color:var(--purple); background:rgba(156,140,255,.12); }
-    .card h3 { margin:0 0 5px; font-size:16px; }
-    .card p { margin:0; color:var(--muted); font-size:12px; }
-    .card .arrow { position:absolute; top:20px; right:18px; color:#6f8ba5; font-size:18px; }
-    .lower { display:grid; grid-template-columns:1.25fr .75fr; gap:14px; margin-bottom:36px; }
-    .panel { padding:21px; border:1px solid var(--line); border-radius:17px; background:rgba(13,29,46,.82); }
-    .panel h3 { margin:0 0 15px; font-size:15px; }
-    .project-list { display:grid; gap:11px; }
-
-    .project {
-      display:flex; align-items:center; justify-content:space-between; gap:14px;
-      padding:12px 13px; border:1px solid rgba(148,184,215,.11); border-radius:11px; background:rgba(255,255,255,.02);
-    }
-
-    .project strong { display:block; font-size:13px; }
-    .project span { color:var(--muted); font-size:11px; }
-    .tag { flex:none; padding:4px 8px; border-radius:20px; color:var(--cyan); background:rgba(88,224,208,.09); font-size:10px; }
-    .quick-links { display:grid; gap:10px; }
-    .quick-links a { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); color:#c5d6e5; font-size:13px; }
-    .quick-links a:last-child { border:0; }
-    .quick-links a:hover { color:var(--cyan); }
-    .note { color:var(--muted); font-size:12px; }
-    footer { padding:20px 0 30px; border-top:1px solid var(--line); color:#71899f; font-size:11px; text-align:center; }
-
-    @media (max-width:900px) {
-      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    }
-
-    @media (max-width:620px) {
-      .shell { width:min(100% - 26px,1160px); }
-      .topbar { padding:15px 0; }
-      .top-link { font-size:11px; }
-      .hero { margin-top:20px; border-radius:18px; }
-      .grid { gap:10px; }
-      .card { min-height:165px; padding:15px; }
-      .lower { grid-template-columns:1fr; }
-      .section-head { align-items:start; flex-direction:column; }
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .shell{width:min(1220px,calc(100% - 44px));margin:auto}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.12em;font-size:13px}
+    .brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:#04131d;font-size:19px;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 28px #54e3dc33}
+    .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em;font-weight:600}
+    .top-right{display:flex;align-items:center;gap:18px}
+    .system-state{display:flex;align-items:center;gap:8px;color:#9ab4c9;font-size:11px;letter-spacing:.08em}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    .github{font-size:12px;color:#a9c0d5;transition:.2s}
+    .github:hover{color:var(--cyan)}
+    .hero{position:relative;display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center;margin:30px 0 20px;padding:clamp(25px,4.5vw,50px);overflow:hidden;border:1px solid rgba(84,227,220,.2);border-radius:26px;background:linear-gradient(115deg,rgba(14,42,63,.96),rgba(9,24,43,.92));box-shadow:var(--shadow)}
+    .hero:before{content:"";position:absolute;width:370px;height:370px;right:8%;top:-260px;border:1px solid #54e3dc33;border-radius:50%;box-shadow:0 0 0 30px #54e3dc09,0 0 0 65px #54e3dc07,0 0 0 100px #54e3dc05;pointer-events:none}
+    .eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.23em}
+    h1{font-size:clamp(34px,5vw,58px);line-height:1.13;letter-spacing:-.045em;margin:13px 0}
+    h1 span{color:var(--cyan)}
+    .hero-copy{max-width:650px;color:#a9bfd2;font-size:14px;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:11px;background:#ffffff08;color:var(--text);font-size:12px;font-weight:700;transition:.2s}
+    .btn.primary{background:linear-gradient(100deg,var(--cyan),var(--blue));border-color:transparent;color:#04131d}
+    .btn:hover{transform:translateY(-2px);border-color:#54e3dc88}
+    .profile-card{position:relative;padding:20px;border:1px solid #8bb8d52b;border-radius:18px;background:linear-gradient(145deg,#ffffff0b,#ffffff03);backdrop-filter:blur(12px)}
+    .profile-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .avatar{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#183f59,#1a5262);color:var(--cyan);font-size:21px}
+    .profile-top strong{display:block;font-size:13px}
+    .profile-top span{display:block;color:var(--muted);font-size:10px}
+    .profile-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:11px}
+    .profile-line span{color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 14px}
+    .section-head h2{font-size:19px;margin:0;letter-spacing:-.02em}
+    .section-head p{font-size:11px;color:var(--muted);margin:3px 0 0}
+    .section-code{font-size:10px;color:#66869f;letter-spacing:.15em}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+    .stat-label{font-size:10px;color:var(--muted);letter-spacing:.08em}
+    .stat-value{font-size:23px;font-weight:750;margin-top:3px}
+    .stat-note{font-size:10px;color:#6f8ba3}
+    .workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:16px}
+    .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .area{position:relative;min-height:155px;padding:18px;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(16,39,61,.96),rgba(9,25,42,.96));transition:.22s}
+    .area:hover{transform:translateY(-3px);border-color:#54e3dc66;background:linear-gradient(145deg,#143752,#0c263e)}
+    .area:after{content:"";position:absolute;width:105px;height:105px;right:-37px;bottom:-47px;border:1px solid #55c6ed22;border-radius:50%;box-shadow:0 0 0 16px #55c6ed08}
+    .area-head{display:flex;justify-content:space-between;align-items:center}
+    .area-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#4daeff18;color:var(--blue);font-size:19px}
+    .area:nth-child(2) .area-icon{background:#70e0ad18;color:var(--green)}
+    .area:nth-child(3) .area-icon{background:#ffc47718;color:var(--amber)}
+    .area:nth-child(4) .area-icon{background:#a18cff1c;color:var(--violet)}
+    .area-arrow{color:#6e8ba4;font-size:17px}
+    .area h3{font-size:14px;margin:13px 0 3px}
+    .area p{font-size:10px;color:var(--muted);margin:0}
+    .area-status{display:inline-block;margin-top:10px;font-size:9px;color:#8eabc1}
+    .side-stack{display:grid;gap:14px;align-content:start}
+    .panel{padding:19px;border:1px solid var(--line);border-radius:17px;background:var(--panel);backdrop-filter:blur(10px)}
+    .panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+    .panel-title h3{font-size:13px;margin:0}
+    .panel-title span{font-size:9px;color:#6e8ba4;letter-spacing:.12em}
+    .task-list{display:grid;gap:10px}
+    .task{display:flex;align-items:flex-start;gap:10px;font-size:11px;color:#c6d7e5;cursor:pointer}
+    .task input{appearance:none;flex:none;width:16px;height:16px;margin:1px 0 0;border:1px solid #5b7991;border-radius:5px;background:#0b1b2b;cursor:pointer}
+    .task input:checked{border-color:var(--cyan);background:var(--cyan);box-shadow:inset 0 0 0 3px #0b1b2b}
+    .task.done span{text-decoration:line-through;color:#718ba0}
+    .progress-meta{display:flex;justify-content:space-between;margin-top:15px;font-size:10px;color:var(--muted)}
+    .progress-track{height:6px;margin-top:7px;border-radius:10px;background:#20364a;overflow:hidden}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:10px;transition:width .25s}
+    .focus-item{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+    .focus-item:last-child{border:0;padding-bottom:0}
+    .focus-num{font-size:10px;color:var(--cyan);font-weight:800;letter-spacing:.08em}
+    .focus-item strong{display:block;font-size:11px}
+    .focus-item span{display:block;color:var(--muted);font-size:10px}
+    .search-wrap{position:relative;width:min(270px,100%)}
+    .search-wrap input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:10px;outline:none;background:#0b1c2c;color:var(--text);font-size:11px}
+    .search-wrap input:focus{border-color:#54e3dc88}
+    .search-icon{position:absolute;left:12px;top:7px;color:#7895ac;font-size:14px}
+    .practice{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:36px}
+    .practice-card{padding:17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#10253a,#0a1b2c)}
+    .practice-card strong{display:block;font-size:12px;margin-bottom:5px}
+    .practice-card p{margin:0;color:var(--muted);font-size:10px}
+    .practice-label{display:inline-block;margin-bottom:12px;padding:3px 7px;border-radius:6px;background:#54e3dc12;color:var(--cyan);font-size:9px}
+    .empty{display:none;padding:22px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:14px}
+    footer{display:flex;justify-content:space-between;gap:12px;padding:19px 0 28px;border-top:1px solid var(--line);color:#6e879d;font-size:10px}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.profile-card{max-width:100%}.workspace{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){
+      .shell{width:calc(100% - 26px)}.topbar{height:65px}.brand{font-size:11px}.brand-mark{width:36px;height:36px}.system-state{display:none}
+      .hero{margin:17px 0;padding:24px 20px;border-radius:20px;gap:20px}h1{font-size:38px}.hero-copy{font-size:12px}
+      .section-head{align-items:flex-start;flex-direction:column;margin-top:26px}.section-code{display:none}
+      .stats{gap:8px}.stat{padding:12px}.stat-value{font-size:20px}
+      .areas{gap:9px}.area{padding:14px;min-height:148px}.area h3{font-size:12px}.area p{font-size:9px}
+      .side-stack{grid-template-columns:1fr}.practice{grid-template-columns:1fr}
+      .search-wrap{width:100%}footer{flex-direction:column}
     }
   </style>
 </head>
-
 <body>
   <div class="shell">
     <header class="topbar">
-      <a class="brand" href="./">
+      <a class="brand" href="./" aria-label="返回首页">
         <span class="brand-mark">⌘</span>
-        <span>ENGINEERING HUB<small>PERSONAL KNOWLEDGE BASE</small></span>
+        <span>ENGINEERING OS<small>PERSONAL LEARNING WORKSPACE</small></span>
       </a>
-      <a class="top-link" href="https://github.com/" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a>
+      <div class="top-right">
+        <div class="system-state"><i class="dot"></i> SYSTEM ONLINE</div>
+        <a class="github" href="https://github.com/boqingdege/my-learning-library" target="_blank" rel="noopener">GITHUB ↗</a>
+      </div>
     </header>
 
     <main>
       <section class="hero">
-        <div class="eyebrow">LEARN · BUILD · EXPLORE</div>
-        <h1>我的工程学习<br>资料库</h1>
-        <p>把知识整理成体系，把原理变成实践。这里记录嵌入式开发、电路分析、信号处理与个人工程项目的学习过程。</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#learning">进入学习中心 <span>→</span></a>
-          <a class="btn" href="#projects">查看实践项目</a>
+        <div>
+          <div class="eyebrow">LEARN · BUILD · ITERATE</div>
+          <h1>把知识变成<br><span>工程能力。</span></h1>
+          <p class="hero-copy">个人工程学习工作台。以信息工程为主线，把数字电路、模拟电路、嵌入式开发与数学基础连接起来；从理解原理开始，用实验和项目验证知识。</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#learning">进入学习中心 <span>→</span></a>
+            <a class="btn" href="#roadmap">查看当前方向</a>
+          </div>
         </div>
+        <aside class="profile-card">
+          <div class="profile-top">
+            <div class="avatar">⌬</div>
+            <div><strong>ENGINEERING PROFILE</strong><span>信息工程 · 本科阶段</span></div>
+          </div>
+          <div class="profile-line"><span>核心方式</span><strong>原理理解 + 动手实践</strong></div>
+          <div class="profile-line"><span>当前重点</span><strong>数电 · STM32 · 模电</strong></div>
+          <div class="profile-line"><span>长期探索</span><strong>信号处理 · FPGA · 硬件系统</strong></div>
+        </aside>
+      </section>
+
+      <section class="stats" aria-label="工作台概览">
+        <div class="stat"><div class="stat-label">LEARNING AREAS / 学习方向</div><div class="stat-value">04</div><div class="stat-note">从基础理论到工程实践</div></div>
+        <div class="stat"><div class="stat-label">CONNECTED / 已接入资料</div><div class="stat-value">01</div><div class="stat-note">数字电路题目目录</div></div>
+        <div class="stat"><div class="stat-label">HARDWARE / 实践方向</div><div class="stat-value">02+</div><div class="stat-note">STM32 · 舵机与小车</div></div>
+        <div class="stat"><div class="stat-label">WORKSPACE / 工作台状态</div><div class="stat-value" style="color:var(--green)">READY</div><div class="stat-note">持续更新中</div></div>
       </section>
 
       <section id="learning">
         <div class="section-head">
-          <div><h2>学习中心 / Learning Areas</h2><p>按专业方向组织知识与交互式学习工具</p></div>
-          <span class="eyebrow">01 — KNOWLEDGE</span>
+          <div><h2>学习模块 / Learning Modules</h2><p>选择一个方向，进入对应的知识空间</p></div>
+          <label class="search-wrap"><span class="search-icon">⌕</span><input id="moduleSearch" type="search" placeholder="搜索模块或关键词…" aria-label="搜索学习模块"></label>
         </div>
+        <div class="workspace">
+          <div>
+            <div class="areas" id="moduleGrid">
+              <a class="area" href="#roadmap" data-search="stm32 嵌入式 定时器 pwm uart i2c eeprom 单片机">
+                <div class="area-head"><span class="area-icon">⌁</span><span class="area-arrow">↗</span></div>
+                <h3>STM32 / 嵌入式开发</h3><p>GPIO · TIM · PWM · UART · I²C · EEPROM</p><span class="area-status">● 项目驱动学习</span>
+              </a>
+              <a class="area" href="./Digital-Electronics/shudian-checklist.html" data-search="数字电路 数电 逻辑代数 最小项 最大项 组合逻辑 时序逻辑 刷题">
+                <div class="area-head"><span class="area-icon">▦</span><span class="area-arrow">↗</span></div>
+                <h3>数字电子技术</h3><p>逻辑代数 · 组合逻辑 · 时序逻辑</p><span class="area-status">● 题目目录已接入</span>
+              </a>
+              <a class="area" href="#roadmap" data-search="模拟电路 模电 运放 负反馈 振荡 放大电路">
+                <div class="area-head"><span class="area-icon">∿</span><span class="area-arrow">↗</span></div>
+                <h3>模拟电子技术</h3><p>放大电路 · 运算放大器 · 振荡电路</p><span class="area-status">◌ 实验与原理整理</span>
+              </a>
+              <a class="area" href="#roadmap" data-search="信号与系统 信号系统 采样 傅里叶 拉普拉斯 系统响应">
+                <div class="area-head"><span class="area-icon">〰</span><span class="area-arrow">↗</span></div>
+                <h3>信号与系统</h3><p>信号分析 · 系统响应 · 变换与采样</p><span class="area-status">◌ 后续深入方向</span>
+              </a>
+            </div>
+            <div class="empty" id="emptyState">没有找到匹配的学习模块，试试其他关键词。</div>
+          </div>
 
-        <div class="grid">
-          <a class="card" href="#">
-            <span class="arrow">↗</span><div class="icon">⌁</div>
-            <h3>STM32 / 嵌入式</h3><p>定时器 · PWM · UART · I²C · EEPROM</p>
-          </a>
-
-          <!-- 数字电路：已连接数电刷题目录 -->
-          <a class="card" href="./Digital-Electronics/shudian-checklist.html">
-            <span class="arrow">↗</span><div class="icon">▦</div>
-            <h3>数字电子技术</h3><p>逻辑代数 · 组合逻辑 · 时序逻辑</p>
-          </a>
-
-          <a class="card" href="#">
-            <span class="arrow">↗</span><div class="icon">∿</div>
-            <h3>模拟电子技术</h3><p>放大电路 · 运算放大器 · 振荡电路</p>
-          </a>
-
-          <a class="card" href="#">
-            <span class="arrow">↗</span><div class="icon">〰</div>
-            <h3>信号与系统</h3><p>信号分析 · 系统响应 · 变换与采样</p>
-          </a>
+          <div class="side-stack">
+            <section class="panel">
+              <div class="panel-title"><h3>本次学习清单</h3><span>LOCAL CHECKLIST</span></div>
+              <div class="task-list" id="taskList">
+                <label class="task"><input type="checkbox" data-task="logic"><span>梳理数电概念：最小项与最大项</span></label>
+                <label class="task"><input type="checkbox" data-task="truth"><span>完成一道逻辑函数化简题</span></label>
+                <label class="task"><input type="checkbox" data-task="mcu"><span>复习 STM32 定时器与 PWM</span></label>
+                <label class="task"><input type="checkbox" data-task="review"><span>记录一个今天真正理解的原理</span></label>
+              </div>
+              <div class="progress-meta"><span>完成进度</span><strong id="progressText">0 / 4</strong></div>
+              <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            </section>
+            <section class="panel" id="roadmap">
+              <div class="panel-title"><h3>当前探索路线</h3><span>ROADMAP</span></div>
+              <div class="focus-item"><div class="focus-num">01</div><div><strong>夯实课程基础</strong><span>数电、模电与数学推导</span></div></div>
+              <div class="focus-item"><div class="focus-num">02</div><div><strong>建立硬件实践能力</strong><span>STM32 外设、传感器与执行器</span></div></div>
+              <div class="focus-item"><div class="focus-num">03</div><div><strong>完成综合项目</strong><span>从模块调试走向系统实现</span></div></div>
+            </section>
+          </div>
         </div>
       </section>
 
-      <section class="lower" id="projects">
-        <div>
-          <div class="section-head"><div><h2>实践项目 / Projects</h2><p>从原理理解走向动手实现</p></div></div>
-          <div class="panel">
-            <div class="project-list">
-              <div class="project"><div><strong>STM32 外设实验</strong><span>GPIO、定时器、PWM 与串口通信</span></div><span class="tag">进行中</span></div>
-              <div class="project"><div><strong>舵机控制与小车探索</strong><span>PWM 输出、电机驱动与系统调试</span></div><span class="tag">计划中</span></div>
-              <div class="project"><div><strong>电路原理实验记录</strong><span>数电、模电实验与测量分析</span></div><span class="tag">持续积累</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="section-head"><div><h2>常用入口 / Quick Access</h2><p>常用学习资源</p></div></div>
-          <div class="panel">
-            <div class="quick-links">
-              <a href="https://github.com/" target="_blank" rel="noopener">GitHub 仓库 <span>↗</span></a>
-              <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages 文档 <span>↗</span></a>
-              <a href="#learning">学习方向总览 <span>↓</span></a>
-            </div>
-            <p class="note">提示：后续可以把你的 HTML 可视化工具、实验记录和项目文档链接添加到这里。</p>
-          </div>
+      <section>
+        <div class="section-head"><div><h2>工程实践 / Build & Explore</h2><p>把抽象知识落到电路、代码和真实硬件上</p></div><span class="section-code">02 — PRACTICE</span></div>
+        <div class="practice">
+          <article class="practice-card"><span class="practice-label">EMBEDDED</span><strong>STM32 外设实验</strong><p>GPIO、定时器、PWM、串口通信与 EEPROM，逐步形成可复用的外设知识库。</p></article>
+          <article class="practice-card"><span class="practice-label">HARDWARE</span><strong>舵机控制与小车探索</strong><p>从 PWM 控制开始，继续接触电机驱动、供电、传感器和系统调试。</p></article>
+          <article class="practice-card"><span class="practice-label">ELECTRONICS</span><strong>数电与模电实验</strong><p>记录实验现象、测量数据、推导过程和故障分析，建立理论与实物之间的联系。</p></article>
         </div>
       </section>
     </main>
 
-    <footer>ENGINEERING LEARNING HUB · 持续学习，持续构建 · <span id="year"></span></footer>
+    <footer><span>ENGINEERING OS · PERSONAL KNOWLEDGE SYSTEM</span><span>持续学习，持续构建 · <span id="year"></span></span></footer>
   </div>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    const taskInputs = [...document.querySelectorAll('[data-task]')];
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+
+    function updateTasks() {
+      let done = 0;
+      taskInputs.forEach(input => {
+        const checked = input.checked;
+        if (checked) done++;
+        input.closest('.task').classList.toggle('done', checked);
+      });
+      progressText.textContent = done + ' / ' + taskInputs.length;
+      progressFill.style.width = (done / taskInputs.length * 100) + '%';
+    }
+
+    taskInputs.forEach(input => {
+      const key = 'engineering-os-task-' + input.dataset.task;
+      try { input.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+      input.addEventListener('change', () => {
+        try { localStorage.setItem(key, input.checked ? '1' : '0'); } catch (e) {}
+        updateTasks();
+      });
+    });
+    updateTasks();
+
+    const search = document.getElementById('moduleSearch');
+    const modules = [...document.querySelectorAll('.area')];
+    const emptyState = document.getElementById('emptyState');
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+      modules.forEach(card => {
+        const match = !q || (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      emptyState.style.display = visible ? 'none' : 'block';
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
