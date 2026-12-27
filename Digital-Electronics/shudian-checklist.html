@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html data-page-node-id="S10WaS3YKesLX31O9rSi3q" lang="zh-CN">
+<head data-page-node-id="zbXphEvlrACMprmdJ3idsp">
+<script data-page-node-id="88YAy854c7x5TwDyQXXyww" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="fMKJueSdntlIUSJyVrCSzx" charset="UTF-8">
+<meta data-page-node-id="vuDdmzkptR7zh8koefh6BE" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="VcOM7t87vIJtRYzdGMbwYF" data-pnid-children="CSVHflui44gC7joa09EoKq">数电刷题清单 · 阎石第六版做题本 × 青科大历年真题</title>
+<style data-page-node-id="O9fpXQpH9c2TYga8nWdyRZ" data-pnid-children="te2psXf9Qc82c7XuZLXQG1">
+:root{--bg:#f7f8fa;--card:#ffffff;--ink:#1f2937;--ink2:#64748b;--line:#e2e8f0;--p0:#dc2626;--p0bg:#fef2f2;--p1:#d97706;--p1bg:#fffbeb;--p2:#2563eb;--p2bg:#eff6ff;--ok:#059669;--okbg:#ecfdf5;--accent:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Microsoft YaHei","Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+header h1{font-size:22px;font-weight:600;margin:0 0 6px}
+header p{margin:0;color:var(--ink2);font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0 14px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.metric .lbl{font-size:12px;color:var(--ink2)}
+.metric .val{font-size:22px;font-weight:600;line-height:1.3}
+.metric.p0 .val{color:var(--p0)}.metric.p1 .val{color:var(--p1)}.metric.p2 .val{color:var(--p2)}.metric.ok .val{color:var(--ok)}
+.barbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:18px}
+.barbox .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.bar{height:8px;background:#eef2f6;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.tools{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px;position:sticky;top:0;z-index:5}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select,input[type=text]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;background:#fff;color:var(--ink)}
+input[type=text]{min-width:180px;flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink2);padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px}
+.btn:hover{color:var(--ink);border-color:#cbd5e1}
+.chapter{margin:0 0 26px}
+.chhead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.chhead h2{font-size:16px;font-weight:600;margin:0}
+.chhead span{font-size:12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;display:flex;gap:10px;align-items:flex-start;transition:opacity .15s,border-color .15s}
+.item.done{opacity:.62;background:#f8faf9}
+.item.done .title{text-decoration:line-through}
+.item input[type=checkbox]{margin-top:4px;width:16px;height:16px;accent-color:var(--ok);cursor:pointer;flex:none}
+.body{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.num{font-weight:600;font-size:14px}
+.badge{font-size:11px;font-weight:600;padding:1px 7px;border-radius:5px}
+.badge.P0{color:var(--p0);background:var(--p0bg)}
+.badge.P1{color:var(--p1);background:var(--p1bg)}
+.badge.P2{color:var(--p2);background:var(--p2bg)}
+.title{font-size:13px;color:var(--ink)}
+.tag{display:inline-block;font-size:11px;color:var(--accent);background:#f0fdfa;padding:1px 6px;border-radius:4px;margin:3px 4px 0 0}
+.match{display:block;font-size:11px;color:var(--p0);margin-top:3px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.pglink{font-size:12px;color:var(--accent);text-decoration:none;font-weight:500}
+.pglink:hover{text-decoration:underline}
+.hint{font-size:11px;color:var(--ink2)}
+.skip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:28px}
+.skip h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.skip ul{margin:0;padding-left:18px;color:var(--ink2);font-size:13px}
+.skip li{margin:3px 0}
+.empty{text-align:center;color:var(--ink2);padding:30px}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.tools{position:static}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page-node-id="i5d5Y4Npp9nsOl0f9zz1CH">
+<div data-page-node-id="AhbFeT5nvKimCwpAmAZRhr" class="wrap">
+<header data-page-node-id="XLChBlMEaOkesUTuptNC9s">
+  <h1 data-page-node-id="tT6EOgkXw0NdcbLyv5Kdn6"><!--pnid:Ko77bWtoxlQFszszTm4iNf-->数电刷题清单 · 阎石第六版做题本 × 青科大历年真题</h1>
+  <p data-page-node-id="RyGxAxRVpVObqBemLZUvLW"><!--pnid:5UOqcKNeMDFHWFkTRlKM1R-->从 18 页真题（约 7~8 套卷）反推考点，逐题对照做题本 230 页筛出 75 道必做/重点题；点击「PDF 第 N 页」直接跳转原题。勾选状态自动保存在本机。</p>
+</header>
+
+<div data-page-node-id="tAbzMdj2DvCJhUSRMobst1" class="metrics">
+  <div data-page-node-id="r16S4I1zsKiONMLsepn8GK" class="metric"><div data-page-node-id="h2SDkNAuFRA1N9GOct9VqH" class="lbl"><!--pnid:TaKVLndfKH7jIuyfLZnmD2-->筛选题目</div><div data-page-node-id="lsXlDcGelGHoW66hpxfKxj" class="val" id="mAll"><!--pnid:mDlzyuEPvWVupwAZaZBHiA-->0</div></div>
+  <div data-page-node-id="7io0HQynxbakjRMAzUDLHI" class="metric p0"><div data-page-node-id="KhN4OtW8lsnLkxjtNz4Kq4" class="lbl"><!--pnid:MeaDYTOU9uxA8CvRCliRjS-->P0 必做</div><div data-page-node-id="XnQD52ncnZO4dIZZQ0V3Sl" class="val" id="mP0"><!--pnid:q07Gx1iBWcWjTJ3B2dLtfx-->0</div></div>
+  <div data-page-node-id="IIb4fw1GhoAMIfRe1koxMg" class="metric p1"><div data-page-node-id="XZ1REYkEGuyAHlgTu2f6X6" class="lbl"><!--pnid:qvwwBL1C9sgeVycFMvWKjr-->P1 重点</div><div data-page-node-id="RLJCLEmOFMWID4ChbD3o9b" class="val" id="mP1"><!--pnid:nxOpTihQ04kA0AwX3BANrS-->0</div></div>
+  <div data-page-node-id="qmQhNvsFFH8rWvwyF9Wvfp" class="metric p2"><div data-page-node-id="UvQrIBhSwT2nwYixKJsMFD" class="lbl"><!--pnid:2bbytnl4zSF5JzxzG1fKNu-->P2 补漏</div><div data-page-node-id="8dyewUjrLhUWOW9BoLph9x" class="val" id="mP2"><!--pnid:NEtoSPVk3hHtTvFvkOTDCT-->0</div></div>
+  <div data-page-node-id="mo0PdHxaBTmHRxSnC1OP3x" class="metric ok"><div data-page-node-id="EdliFHwI2pocVUeQmjX0Gh" class="lbl"><!--pnid:bHkuAW1jdAXV7ACxKOwbN7-->已完成</div><div data-page-node-id="Cz94UW925uJOQxUilQ9S5d" class="val" id="mDone"><!--pnid:HzSsq5HT3NxaxXoDmnWK55-->0</div></div>
+</div>
+
+<div data-page-node-id="wuIZwyth8S8Kvc9WmQ7up5" class="barbox">
+  <div data-page-node-id="PCgrrPq69s86byIm204igy" class="row"><span data-page-node-id="hgipJ06GBo4xCaMmzHA34R"><!--pnid:tN7067Hpd7OyGie1o9dd6D-->总进度</span><span data-page-node-id="MUdHUxhKlKplPVHPFFke4g" id="pct"><!--pnid:he5YjxQqWMM0EHr47txXIZ-->0%</span></div>
+  <div data-page-node-id="5VhSXOrpva8qPvCWyTdiFu" class="bar"><i data-page-node-id="qD7YiXFFAKleScGx8iTvZz" id="barFill"></i></div>
+</div>
+
+<div data-page-node-id="R1LaUo5yXOZSbLEX5C26oI" class="tools">
+  <button data-page-node-id="dNyBX25k4BNu32vb87vc8V" class="chip on" data-pri="ALL"><!--pnid:ps9uVwMuTlWJnUwGUDpFHF-->全部</button>
+  <button data-page-node-id="kaCEWKoTQzDOWtu02BuvOL" class="chip" data-pri="P0"><!--pnid:enntxTwf3kj1kgV3xPj1wo-->P0 必做</button>
+  <button data-page-node-id="hyoQZjD6X5EfqwwCrHhGyA" class="chip" data-pri="P1"><!--pnid:ta4Ei8pcarKe4rG1TeLwvm-->P1 重点</button>
+  <button data-page-node-id="TeCfrEVsyja73ILvkiLiXk" class="chip" data-pri="P2"><!--pnid:5kpCM5b1cMZB2YgsiALY8T-->P2 补漏</button>
+  <select data-page-node-id="M0WNG0WwSVmC2vfKN8M40X" id="chSel"><option data-page-node-id="TvkzE7RTZBykWrGyQnXY2w" value="ALL"><!--pnid:qtil55Q0lVHt8TIBFpps3N-->全部章节</option></select>
+  <input data-page-node-id="FUzUD0fqKIQULQ76uzGv9L" id="q" placeholder="搜索题号 / 关键词，如 74LS138、卡诺图" type="text">
+  <label data-page-node-id="of6X7bRB2U8rvUwWcol9ti" style="font-size:12px; color:var(--ink2); display:flex; align-items:center; gap:4px"><input data-page-node-id="lVayo4IibWQm0aDVJysBVj" id="onlyTodo" type="checkbox"><!--pnid:0vyQ6vR8mKGhYyCXAyHTDZ-->只看未做</label>
+  <button data-page-node-id="4j7KUiuwZr0TvbMBl98tpZ" class="btn" id="reset"><!--pnid:zKBHZIIVSfxhtqBuyvlHLC-->重置进度</button>
+</div>
+
+<div data-page-node-id="nw2wSU5H6gzwtB7x6YQsC0" id="list"></div>
+
+<div data-page-node-id="OZdPtMoxuJxgCAQsN9nhgB" class="skip">
+  <h3 data-page-node-id="BJxkhg5XstO2LsSQjXfrt5"><!--pnid:nBBm1SrMYGu5uRXikTTY3H-->明确不用做的部分（真题未出现或性价比极低）</h3>
+  <ul data-page-node-id="PrGVgBO6H9SVvxiPvC8jqh">
+    <li data-page-node-id="8Pi1pnRwk6UwWXppettBRc"><!--pnid:16tX7tQTy5WrUqzSi4mltS-->第 1 章：码距与纠错编码（1.8、1.9 等）；第 2 章：最大项与逻辑函数形式互换的纯证明题（2.22 等）。</li>
+    <li data-page-node-id="jAp3mclUNUyXK7Uzk3LNQx"><!--pnid:ZYVjOBwNiJSUAHfPzsXwxp-->第 3 章：CMOS/TTL 电气参数、扇出系数、输入输出特性曲线计算（3.3~3.10、3.13~3.26）——真题只考三态门、OC 门、正负逻辑等概念。</li>
+    <li data-page-node-id="KTWHX2Ti81koWwR0if7Qje"><!--pnid:TzmHKgW1QEZ1PU8Q3OdjIZ-->第 4 章：Verilog HDL 描述（4.33~4.36）、74LS85 数值比较器延迟（4.27~4.30）、编码/译码器位数扩展的偏题（4.2、4.7、4.8、4.13）。</li>
+    <li data-page-node-id="JnOSmYPxROpN4ICPjd3OSZ"><!--pnid:mg3If4x8LDmFVxCBB8Subs-->第 5 章：触发器内部电路结构与特性推导，只需会特性方程、波形图和简单设计。</li>
+    <li data-page-node-id="d2gtNlBHioVDBDvpXd8PoS"><!--pnid:ggc2HdrDkc7RvwyImNd2Ru-->第 6 章：移位寄存器型计数器的复杂状态设计、序列信号发生器的长周期设计（6.28~6.35 仅需看 6.29 一类代表题）。</li>
+    <li data-page-node-id="0Dkr5mnDD7gfX8K4YCQJ0E"><!--pnid:RZveltCCoRoMVcfuvz8os9-->第 7 章：门电路构成的单稳态/多谐振荡器参数精算（7.7 除外），重点是 555 三类应用。</li>
+    <li data-page-node-id="xBWoLGHuEO7xcprZ361m1W"><!--pnid:CrxlGx3V8gTOsQHmyIk6CV-->第 8 章：A/D 转换器逐次逼近/双积分内部电路与误差分析（8.9~8.20），真题只考 D/A 公式与 A/D 概念填空。</li>
+  </ul>
+</div>
+</div>
+
+<script data-page-node-id="HZdnpiFytOc2yT6rZZBTlv" data-pnid-children="krqYsoK0zp2HSDLjzsnhst">
+const PDF = "file:///D:/Document/WeChat/xwechat_files/wxid_7nyydu53k1l622_3a84/msg/file/2026-12/%E9%98%8E%E7%9F%B3%E7%AC%AC%E5%85%AD%E7%89%88%E6%95%B0%E7%94%B5%E5%81%9A%E9%A2%98%E6%9C%AC_202612262117_07152.pdf";
+const CH = {
+ "1":"第 1 章 数制和码制","2":"第 2 章 逻辑代数基础","3":"第 3 章 门电路",
+ "4":"第 4 章 组合逻辑电路","5":"第 5 章 触发器与半导体存储器",
+ "6":"第 6 章 时序逻辑电路","7":"第 7 章 脉冲波形的产生和整形","8":"第 8 章 数-模和模-数转换"
+};
+const CHNOTE = {
+ "1":"选择/填空 2~4 分：数制互转、原码反码补码，会算即可，不用刷难题。",
+ "2":"化简题 10~15 分，每张卷必考：公式法、卡诺图含无关项、化为与非-与非式并画门电路图。",
+ "3":"只考概念：三态门 EN、OC 门输出并联、TTL/CMOS 特点，电气参数计算全跳。",
+ "4":"组合分析 + 设计 20~35 分：74LS138 与 74LS153 是绝对核心，真题有多道原题直接出自本章。",
+ "5":"触发器波形 8~10 分 + 存储器填空 1~2 分：重点练特性方程与波形图，存储器只做容量/扩展计算。",
+ "6":"分值最高、最核心（25~35 分）：74160/74161 置零置数级联 + 时序电路五步法分析，P0 全部吃透。",
+ "7":"555 定时器 10~18 分：施密特、单稳态、PWM 三类，7.19/7.20/7.27 与真题完全同源。",
+ "8":"填空 1~3 分：倒 T 型电阻网络 D/A 输出公式与 1LSB 概念，不需深究内部电路。"
+};
+const DATA = [
+// 第1章
+["1.4",6,"1","P2","二进制转换成十进制","数制转换",""],
+["1.5",7,"1","P0","二进制转换成八进制和十六进制","数制转换","真题同源：2020-2021(1)B 填空(1) [1001000.11]₂→八进制"],
+["1.6",8,"1","P1","十六进制转换成二进制","数制转换",""],
+["1.7",9,"1","P0","十进制转换成二进制和十六进制","数制转换","真题同源：2020-2021(1)B 填空(2) [15.5]₁₀→二进制"],
+["1.10",12,"1","P0","写出二进制数的原码、反码和补码","带符号码制","真题同源：负数补码填空"],
+["1.11",13,"1","P0","带符号位二进制数求反码和补码","带符号码制","真题同源：[-10101100]₂ 补码"],
+// 第2章
+["2.12",29,"2","P1","用基本公式和常用公式化简逻辑式","公式法化简","化简题基础题型"],
+["2.15",32,"2","P1","用卡诺图化简逻辑函数","卡诺图化简",""],
+["2.16",33,"2","P0","卡诺图化简 Y=ABC+ABD+CD̄+ABC̄+ACD+ĀCD 等两式","卡诺图化简","真题同源：2020-2021(1)B 化简题第 2 题原式"],
+["2.21",38,"2","P0","含无关项 d(...) 化简为最简与或式","无关项化简","真题同源：第四套化简题 Σm+d 题型"],
+["2.23",40,"2","P1","利用卡诺图运算化简为最简与或式","卡诺图运算",""],
+["2.26",43,"2","P0","化为与非-与非形式并画全由与非门组成的电路图","与非式+画门电路","真题高频附加要求：最简与非式+画与非门图"],
+["2.27",44,"2","P2","化为或非-或非形式并画全由或非门组成的电路图","或非式+画门电路","同类变形，时间紧可略"],
+["2.10",27,"2","P2","将逻辑函数展开为最小项之和的标准形式","最小项","对应最小项性质填空"],
+// 第3章
+["3.1",45,"3","P2","CMOS 门电路正逻辑与负逻辑的对应关系","正负逻辑","选择/填空概念"],
+["3.11",55,"3","P1","判断 74 系列 TTL 三态门输出状态（高/低/高阻）","三态门 EN","真题考点：三态门 EN 有效电平与高阻态"],
+["3.27",71,"3","P1","推拉式输出 TTL、OC 门、三态门输出端并联规则","OC门/三态门","选择/填空常考"],
+// 第4章
+["4.1",72,"4","P0","分析组合逻辑电路：写表达式、列真值表、说明功能","组合电路分析五步","真题四、分析题 1 固定问法"],
+["4.3",74,"4","P1","分析组合电路写 Y₁、Y₂ 表达式、真值表与功能","多输出组合分析",""],
+["4.5",76,"4","P1","用与非门设计三变量多数表决电路","表决电路设计","举重裁判/多数表决类真题基础"],
+["4.12",83,"4","P0","74HC138 + 门电路产生多输出函数 Y₁=AC, Y₂=ĀBC+AB̄C̄+BC̄, Y₃=BC+ABC̄","74LS138 多输出设计","★真题完全同源：2020-2021(1)B 五、1（20 分）"],
+["4.14",85,"4","P0","74HC138 + 门电路设计 1 位二进制全减器","74LS138 全减器设计","★真题完全同源：五、设计题 1（10 分）"],
+["4.16",87,"4","P1","分析 8 选 1 数据选择器 74HC151 电路，写输出 Z 表达式","数据选择器分析",""],
+["4.17",88,"4","P1","双 4 选 1 数据选择器组成电路，写输出 Z 与 M,N,P,Q 关系式","74LS153 分析",""],
+["4.18",89,"4","P0","用 4 选 1 数据选择器产生逻辑函数 Y=ABC+AC+BC","74LS153 设计","真题同源：74LS153 + 门电路实现函数（10 分）"],
+["4.19",90,"4","P1","用 8 选 1 数据选择器 74HC151 产生逻辑函数","数据选择器设计",""],
+["4.21",92,"4","P1","3 个开关控制 1 个电灯，用数据选择器实现","数据选择器设计",""],
+["4.23",94,"4","P0","74HC151 设计：M=0 判「意见一致」、M=1 判「多数表决」","判一致/多数表决","★真题完全同源：第四套 组合分析题（说明逻辑功能）"],
+["4.25",96,"4","P2","用 4 位并行加法器 74LS283 实现加/减运算电路","加法器应用",""],
+["4.31",102,"4","P1","8421 码、余 3 码等接入 74HC42 时是否产生竞争-冒险","竞争与冒险","选择/填空常考"],
+["4.32",103,"4","P0","分析 A,B,C,D 单独变化时是否存在竞争-冒险及发生条件","竞争与冒险","★真题考点：组合逻辑竞争与冒险原因"],
+// 第5章
+["5.1",108,"5","P0","与非门构成 SR 锁存器，画 Q、Q̄ 电压波形","RS锁存器波形","真题填空：S_D=0,R_D=1 时 Q 状态与特性方程"],
+["5.2",109,"5","P1","或非门构成 SR 锁存器，画输出波形","RS锁存器波形",""],
+["5.4",111,"5","P1","电平触发 SR 触发器波形图","电平触发触发器",""],
+["5.5",112,"5","P1","电平触发 D 触发器波形图","电平触发触发器",""],
+["5.7",114,"5","P1","边沿触发 D 触发器波形图（给定 CLK、D）","D触发器波形","真题同源：CMOS 边沿 D 触发器画 Q、Q̄ 波形（10 分）"],
+["5.9",116,"5","P1","边沿触发 JK 触发器波形图","JK触发器波形",""],
+["5.12",119,"5","P0","脉冲触发（主从）JK 触发器，给定 CLK、T 画 Q 波形","主从JK波形","★真题同源：三、画图题（8 分，初态 Q=0）"],
+["5.17",124,"5","P0","边沿触发 JK 触发器，给定 CLK、T 画 Q、Q̄ 波形","JK触发器波形","真题同源：T 触发器波形分析"],
+["5.19",126,"5","P1","写触发器特性方程并画输出波形","特性方程",""],
+["5.24",131,"5","P1","脉冲触发 JK 触发器，给定 CLK、A 画 Q、Q̄ 波形","JK触发器波形",""],
+["5.27",134,"5","P1","存储器容量 512K×8 位，求地址码位数","存储器容量","真题填空：SRAM/DRAM 与地址线位数"],
+["5.28",135,"5","P1","32 位地址线、16 位数据输入/输出，求最大存储容量","存储器容量",""],
+["5.30",137,"5","P2","2 片 1024×8 位 ROM 组成 1024×16 位存储器","ROM 位扩展",""],
+["5.31",138,"5","P2","4 片 4K×8 位 RAM 组成 16K×8 位存储器","RAM 字扩展",""],
+// 第6章
+["6.1",148,"6","P0","时序电路分析：驱动方程、状态方程、输出方程、状态转换表/图、时序图","时序分析五步法","★五步法标准模板，必背"],
+["6.2",149,"6","P0","分析时序电路逻辑功能，画状态转换图，说明能否自启动","时序分析+自启动","真题同源：时序分析（15~18 分）"],
+["6.3",150,"6","P0","分析时序电路逻辑功能并画状态转换图（JK 触发器）","时序分析五步法",""],
+["6.4",151,"6","P1","时序电路分析并检查自启动","时序分析+自启动",""],
+["6.5",152,"6","P1","带输入变量 A 的时序电路分析，画状态转换图","可控时序分析",""],
+["6.6",153,"6","P1","带输入变量 A 的时序电路分析与功能说明","可控时序分析",""],
+["6.8",155,"6","P1","写驱动/状态/输出方程并画状态转换图（含 X、Y）","时序分析五步法",""],
+["6.11",158,"6","P0","分析 74160 计数器电路是几进制","74160 分析","真题同源：分析两片 74160 各接成几进制（10 分）"],
+["6.12",159,"6","P1","分析 74LS161 电路，画状态转换图并说明进制","74161 分析",""],
+["6.13",160,"6","P0","分析 M=1 和 M=0 时各为几进制（74160）","可控进制分析","★真题完全同源：23(1) A=0 九进制 / A=1 五进制"],
+["6.14",161,"6","P0","74LS161 接成十二进制计数器，标出输入、输出端","置零/置数法设计","真题核心：单片模 N 计数器设计"],
+["6.15",162,"6","P0","可控进制计数器：A=0 与 A=1 时各为几进制（74LS161）","可控进制设计","★真题同源：23(1) 可控计数器"],
+["6.16",163,"6","P1","可控计数器：M=0 五进制、M=1 十五进制（标输入/进位输出）","可控进制设计",""],
+["6.17",164,"6","P1","分析 74LS161 计数器，画完整状态转换图（含异步清零）","状态转换图","真题要求：画全状态转换图"],
+["6.18",165,"6","P0","分析两片 74LS161 级联电路的分频比（Y 与 CLK 频率之比）","两片级联分析","★真题同源：两片 74160 分析 Y 输出几进制"],
+["6.19",166,"6","P0","两片 74160 组成计数器，分析总进制及两片各自进制","两片级联分析","★真题完全同源：img9 第 3 题（10 分）"],
+["6.20",167,"6","P1","分析两片 74LS161 电路是几进制，两片之间几进制","两片级联分析",""],
+["6.21",168,"6","P1","两片 74160 接成同步三十一进制计数器，画接线图","级联置数设计","真题同源：两片 74160 整体置零实现 44 进制"],
+["6.22",169,"6","P2","74160 设计三百六十五进制计数器","多片级联设计","掌握方法即可，数字大易耗时"],
+// 第7章
+["7.1",183,"7","P1","反相输入施密特触发电路画输出波形与转换电平","施密特触发器",""],
+["7.2",184,"7","P1","CMOS 反相器施密特电路求 V_T+、V_T-、ΔV_T","施密特阈值计算",""],
+["7.4",186,"7","P1","压控施密特触发器分析 V_T+、V_T- 与控制电压 V_CO 关系","压控施密特","真题考点：外接 Vco=9V 求阈值"],
+["7.7",189,"7","P2","微分型单稳态电路求输出脉冲宽度与幅度","单稳态电路",""],
+["7.19",201,"7","P0","555 施密特：Vcc=12V 无 Vco 及 Vcc=9V、Vco=5V 时求 V_T+、V_T-、ΔV_T","555 施密特","★真题完全同源：定时器电路分析（14 分）"],
+["7.20",202,"7","P0","555 开机延时：C=25μF、R=91kΩ、Vcc=12V，求 S 断开后延迟时间","555 单稳态延时","★真题完全同源：S 断开后延长多少时间 Vo 变化（14 分）"],
+["7.21",203,"7","P1","555 单稳态：设计脉宽 1~10s 可调电路（求 R、C）","555 单稳态设计","真题同源：555 单稳态 tw=3s 反求 R、C（15 分）"],
+["7.22",204,"7","P1","555 多谐振荡器：R1=R2=5.1kΩ、C=0.01μF 求振荡频率","555 多谐振荡",""],
+["7.27",209,"7","P0","555 脉宽调制：R=18kΩ、C=0.01μF、V_DD=5V，求 V5=2V/3V/4V 脉宽","555 PWM","★真题完全同源：脉冲宽度调制电路（10 分）"],
+// 第8章
+["8.2",211,"8","P0","倒 T 形电阻网络 D/A，V_REF=-8V，求 d3d2d1d0 各位为 1 时输出","倒T型 D/A 公式","★真题同源：填空第 8 题 V_REF=-8V、Q=1011 求 Vo"],
+["8.7",217,"8","P2","D/A 转换器求 1LSB 输出电压增量及给定数码输出","D/A 分辨率","填空概念补充"]
+];
+
+const KEY = "shudian_done_v1";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { done = {}; }
+let pri = "ALL", ch = "ALL", todo = false, kw = "";
+
+const chSel = document.getElementById("chSel");
+for (const k of Object.keys(CH)) {
+  const o = document.createElement("option"); o.value = k; o.textContent = CH[k]; chSel.appendChild(o);
+}
+const mAll = DATA.length;
+document.getElementById("mAll").textContent = mAll;
+document.getElementById("mP0").textContent = DATA.filter(x=>x[3]==="P0").length;
+document.getElementById("mP1").textContent = DATA.filter(x=>x[3]==="P1").length;
+document.getElementById("mP2").textContent = DATA.filter(x=>x[3]==="P2").length;
+
+function render() {
+  const box = document.getElementById("list");
+  box.innerHTML = "";
+  let shown = 0;
+  for (const ck of Object.keys(CH)) {
+    if (ch !== "ALL" && ch !== ck) continue;
+    const rows = DATA.filter(x => x[2] === ck && (pri === "ALL" || x[3] === pri)
+      && (!todo || !done[x[0]])
+      && (!kw || (x[0]+x[4]+x[5]+x[7]).toLowerCase().includes(kw.toLowerCase())));
+    if (!rows.length) continue;
+    shown += rows.length;
+    const sec = document.createElement("section"); sec.className = "chapter";
+    sec.innerHTML = '<div class="chhead"><h2>' + CH[ck] + '</h2><span>' + CHNOTE[ck] + '</span></div>';
+    const grid = document.createElement("div"); grid.className = "grid";
+    rows.forEach(x => {
+      const [id, p, c, plevel, title, tag, match] = x;
+      const el = document.createElement("div"); el.className = "item" + (done[id] ? " done" : "");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!done[id];
+      cb.addEventListener("change", () => { done[id] = cb.checked; localStorage.setItem(KEY, JSON.stringify(done)); render(); });
+      const b = document.createElement("div"); b.className = "body";
+      b.innerHTML = '<div class="top"><span class="num">题 ' + id + '</span><span class="badge ' + plevel + '">' + plevel + '</span></div>'
+        + '<div class="title">' + title + '</div>'
+        + '<span class="tag">' + tag + '</span>'
+        + (match ? '<span class="match">' + match + '</span>' : '')
+        + '<div class="foot"><a class="pglink" href="' + PDF + '#page=' + p + '" target="_blank">打开 PDF 第 ' + p + ' 页 ↗</a>'
+        + '<span class="hint">题干见做题本</span></div>';
+      el.appendChild(cb); el.appendChild(b); grid.appendChild(el);
+    });
+    sec.appendChild(grid); box.appendChild(sec);
+  }
+  if (!shown) box.innerHTML = '<div class="empty">当前筛选条件下没有题目</div>';
+  const nDone = DATA.filter(x => done[x[0]]).length;
+  document.getElementById("mDone").textContent = nDone;
+  const pct = Math.round(nDone / mAll * 100);
+  document.getElementById("pct").textContent = pct + "%（" + nDone + " / " + mAll + "）";
+  document.getElementById("barFill").style.width = pct + "%";
+}
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); pri = b.dataset.pri; render();
+}));
+chSel.addEventListener("change", () => { ch = chSel.value; render(); });
+document.getElementById("q").addEventListener("input", e => { kw = e.target.value.trim(); render(); });
+document.getElementById("onlyTodo").addEventListener("change", e => { todo = e.target.checked; render(); });
+document.getElementById("reset").addEventListener("click", () => {
+  if (confirm("确定清空所有做题勾选记录？")) { done = {}; localStorage.setItem(KEY, "{}"); render(); }
+});
+render();
+</script>
+</body>
+</html>
