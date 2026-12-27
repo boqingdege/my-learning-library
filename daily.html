@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>每日学习日历 · Engineering OS</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#102238;--panel2:#0c1c2d;--line:#294158;--text:#e8f2fc;--muted:#91a8bd;--cyan:#54e3dc;--blue:#4daeff;--green:#70e0ad;--amber:#ffc477;--red:#ff8f9b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#16405a66,transparent 34rem),linear-gradient(135deg,#07111f,#091827 70%,#0b1b2b);color:var(--text);font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 32px));margin:auto}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.12em;font-size:12px}.brand small{display:block;color:var(--muted);font-size:9px;font-weight:500}
+.back{font-size:12px;color:var(--cyan)}
+.hero{padding:32px 0 22px}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--cyan);font-weight:800}
+h1{font-size:clamp(28px,4vw,42px);margin:8px 0 5px;letter-spacing:-.04em}.sub{margin:0;color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,.9fr);gap:16px;align-items:start;padding-bottom:36px}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#10243aee,#0b1b2bee);padding:20px;box-shadow:0 18px 55px #0003}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.month{font-size:20px;font-weight:750}
+.nav{display:flex;gap:7px}.nav button{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#ffffff08;color:var(--text);font-size:17px}.nav button:hover{border-color:var(--cyan);color:var(--cyan)}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekdays{margin-bottom:7px}.weekdays div{text-align:center;color:#7892a9;font-size:11px;padding:5px 0}
+.day{position:relative;min-height:72px;border:1px solid transparent;border-radius:11px;background:#ffffff05;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:9px 3px 5px;gap:5px}
+.day:hover{background:#54e3dc12;border-color:#54e3dc66}.day.muted{opacity:.28}.day.today .num{color:var(--cyan);font-weight:900}.day.selected{background:#174052;border-color:var(--cyan);box-shadow:inset 0 0 0 1px #54e3dc33}
+.num{font-size:13px}.marks{display:flex;gap:3px;min-height:7px}.mark{width:6px;height:6px;border-radius:50%;background:var(--amber)}.mark.done{background:var(--green)}.mark.partial{background:var(--amber)}.mark.none{background:#7892a9}
+.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.detail-date{font-size:20px;font-weight:750}.detail-weekday{font-size:11px;color:var(--muted);margin-top:2px}.count{white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted);font-size:10px}
+.progress{margin:16px 0}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:7px}.track{height:6px;background:#263c51;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:20px;transition:width .2s}
+.tasks{display:grid;gap:9px}.task{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid #263c51;border-radius:12px;background:#ffffff04}.task-icon{flex:none;width:20px;height:20px;border:1px solid #55718a;border-radius:6px;display:grid;place-items:center;font-size:12px;margin-top:1px}.task.done .task-icon{background:#70e0ad20;border-color:var(--green);color:var(--green)}.task.pending .task-icon{color:var(--amber)}.task-title{font-size:12px;font-weight:650}.task.done .task-title{color:#9eb7c9}.task-meta{font-size:10px;color:var(--muted);margin-top:3px}.status{margin-left:auto;white-space:nowrap;font-size:10px;padding:3px 7px;border-radius:20px}.status.done{color:var(--green);background:#70e0ad14}.status.pending{color:var(--amber);background:#ffc47714}.status.progress{color:var(--blue);background:#4daeff14}
+.empty{padding:32px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #38516a;border-radius:13px}.empty strong{display:block;color:#c9d9e7;font-size:13px;margin-bottom:5px}
+.notes{margin-top:16px;padding:13px;border-radius:12px;background:#ffffff06}.notes b{display:block;font-size:11px;margin-bottom:5px}.notes p{font-size:11px;color:var(--muted);margin:0;white-space:pre-wrap}
+.info{margin-top:14px;color:#7892a9;font-size:10px;line-height:1.7}
+footer{padding:18px 0 28px;border-top:1px solid var(--line);font-size:10px;color:#7892a9;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:15px}.day{min-height:59px}.hero{padding-top:25px}}
+@media(max-width:420px){.shell{width:calc(100% - 22px)}.day{min-height:52px;padding-top:7px}.weekdays,.days{gap:3px}.num{font-size:12px}.month{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="./">ENGINEERING OS<small>PERSONAL LEARNING WORKSPACE</small></a><a class="back" href="./">← 返回学习主页</a></header>
+<section class="hero"><div class="eyebrow">DAILY LOG · LEARNING TRACKER</div><h1>每日学习日历</h1><p class="sub">点选日期，回看当天安排、完成情况和学习记录。</p></section>
+<main class="layout">
+<section class="panel">
+ <div class="calendar-head"><div class="month" id="monthTitle">----</div><div class="nav"><button id="prev" aria-label="上个月">‹</button><button id="todayBtn" aria-label="回到今天">今</button><button id="next" aria-label="下个月">›</button></div></div>
+ <div class="weekdays"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+ <div class="days" id="calendarDays"></div>
+ <div class="legend"><span><i style="background:var(--green)"></i>全部完成</span><span><i style="background:var(--amber)"></i>部分完成</span><span><i style="background:#7892a9"></i>尚未完成</span></div>
+</section>
+<section class="panel">
+ <div class="detail-head"><div><div class="detail-date" id="detailDate">选择日期</div><div class="detail-weekday" id="detailWeekday">点击左侧日历中的某一天</div></div><div class="count" id="taskCount">0 项任务</div></div>
+ <div id="detailContent"><div class="empty"><strong>选择一个日期</strong>当天的任务和完成情况会显示在这里。</div></div>
+ <p class="info">记录由 ChatGPT 根据你每天汇报的计划与完成情况更新到 GitHub。网页用于跨设备查看历史记录；直接在网页上勾选不会修改云端档案。</p>
+</section>
+</main>
+<footer><span>ENGINEERING OS · DAILY ARCHIVE</span><span>计划可以调整，记录保持真实。</span></footer>
+</div>
+<script>
+const dataUrl='./data/daily-log.json';
+let records={};
+let viewDate=new Date();viewDate.setDate(1);
+let selected=new Date();
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const statusLabel=s=>s==='done'?'已完成':s==='progress'?'进行中':'未完成';
+function renderCalendar(){
+ const y=viewDate.getFullYear(),m=viewDate.getMonth();
+ $('monthTitle').textContent=y+'年 '+(m+1)+'月';
+ const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate(),prevCount=new Date(y,m,0).getDate();
+ let cells='';
+ for(let i=0;i<42;i++){
+  let d,muted=false;
+  if(i<first){d=new Date(y,m-1,prevCount-first+i+1);muted=true}
+  else if(i>=first+count){d=new Date(y,m+1,i-first-count+1);muted=true}
+  else d=new Date(y,m,i-first+1);
+  const key=keyOf(d),entry=records[key],tasks=entry?.tasks||[];
+  const done=tasks.filter(t=>t.status==='done').length;
+  const state=tasks.length?(done===tasks.length?'done':done===0?'none':'partial'):'';
+  const marks=state?'<span class="mark '+state+'"></span>':'';
+  const classes=['day',muted?'muted':'',key===keyOf(new Date())?'today':'',key===keyOf(selected)?'selected':''].filter(Boolean).join(' ');
+  cells+='<button class="'+classes+'" data-date="'+key+'" aria-label="'+key+'"><span class="num">'+d.getDate()+'</span><span class="marks">'+marks+'</span></button>';
+ }
+ $('calendarDays').innerHTML=cells;
+ document.querySelectorAll('.day').forEach(btn=>btn.addEventListener('click',()=>{
+  const [y,m,d]=btn.dataset.date.split('-').map(Number);
+  selected=new Date(y,m-1,d);viewDate=new Date(y,m-1,1);renderCalendar();renderDetail();
+ }));
+}
+function renderDetail(){
+ const key=keyOf(selected),entry=records[key],tasks=entry?.tasks||[];
+ $('detailDate').textContent=selected.getFullYear()+'年'+(selected.getMonth()+1)+'月'+selected.getDate()+'日';
+ $('detailWeekday').textContent='星期'+['日','一','二','三','四','五','六'][selected.getDay()];
+ $('taskCount').textContent=tasks.length+' 项任务';
+ if(!entry||!tasks.length){
+  $('detailContent').innerHTML='<div class="empty"><strong>这一天还没有学习记录</strong>你可以直接告诉我这一天准备做什么，我会把任务写入日历。</div>';
+  return;
+ }
+ const done=tasks.filter(t=>t.status==='done').length;
+ const percent=Math.round(done/tasks.length*100);
+ let out='<div class="progress"><div class="progress-label"><span>任务完成率</span><b>'+done+' / '+tasks.length+' · '+percent+'%</b></div><div class="track"><div class="fill" style="width:'+percent+'%"></div></div></div><div class="tasks">';
+ tasks.forEach(t=>{
+  const s=['done','progress'].includes(t.status)?t.status:'pending';
+  out+='<div class="task '+s+'"><span class="task-icon">'+(s==='done'?'✓':s==='progress'?'↻':'·')+'</span><div style="flex:1;min-width:0"><div class="task-title">'+escapeHtml(t.title||'未命名任务')+'</div>'+(t.category?'<div class="task-meta">'+escapeHtml(t.category)+'</div>':'')+'</div><span class="status '+s+'">'+statusLabel(s)+'</span></div>';
+ });
+ out+='</div>';
+ if(entry.summary||entry.notes){out+='<div class="notes"><b>当日复盘</b><p>'+escapeHtml(entry.summary||entry.notes)+'</p></div>'}
+ if(entry.blockers){out+='<div class="notes"><b>遇到的问题</b><p>'+escapeHtml(entry.blockers)+'</p></div>'}
+ $('detailContent').innerHTML=out;
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('prev').onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()};
+$('next').onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()};
+$('todayBtn').onclick=()=>{selected=new Date();viewDate=new Date(selected.getFullYear(),selected.getMonth(),1);renderCalendar();renderDetail()};
+async function init(){
+ try{const r=await fetch(dataUrl,{cache:'no-store'});if(!r.ok)throw new Error('data unavailable');const data=await r.json();records=data.days||{}}
+ catch(e){$('detailContent').innerHTML='<div class="empty"><strong>暂时无法读取记录文件</strong>请稍后刷新页面。</div>'}
+ renderCalendar();renderDetail();
+}
+init();
+</script>
+</body></html>
