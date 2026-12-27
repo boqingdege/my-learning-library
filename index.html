@@ -1,20 +1,207 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的工程学习资料库</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="个人工程学习资料库：STM32、数字电路、模拟电路、信号与系统及实践项目。">
+  <title>工程学习中枢 | Engineering Learning Hub</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071321;
+      --panel: #0d1d2e;
+      --panel-2: #10253a;
+      --line: rgba(148, 184, 215, .16);
+      --text: #e8f1fa;
+      --muted: #91a8bd;
+      --blue: #42b8ff;
+      --cyan: #58e0d0;
+      --purple: #9c8cff;
+      --orange: #ffb86b;
+      --green: #65d6a2;
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(33,128,190,.20), transparent 36rem),
+        radial-gradient(ellipse at 95% 18%, rgba(63,93,170,.13), transparent 32rem),
+        var(--bg);
+      font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .shell { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:20px 0; border-bottom:1px solid var(--line);
+    }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:.04em; }
+    .brand-mark {
+      width:38px; height:38px; display:grid; place-items:center; border-radius:12px;
+      color:#04111d; font-size:19px; font-weight:900;
+      background:linear-gradient(135deg,var(--cyan),var(--blue));
+      box-shadow:0 0 28px rgba(66,184,255,.25);
+    }
+    .brand small { display:block; color:var(--muted); font-size:10px; font-weight:600; letter-spacing:.18em; }
+    .top-link { color:var(--muted); font-size:13px; }
+    .top-link:hover { color:var(--cyan); }
+    .hero {
+      position:relative; overflow:hidden; margin:34px 0 26px; padding:clamp(26px,5vw,54px);
+      border:1px solid rgba(89,184,235,.24); border-radius:25px;
+      background:linear-gradient(115deg,rgba(15,43,67,.97),rgba(9,27,45,.88));
+      box-shadow:var(--shadow);
+    }
+    .hero:after {
+      content:""; position:absolute; width:340px; height:340px; right:-70px; top:-135px;
+      border:1px solid rgba(88,224,208,.18); border-radius:50%;
+      box-shadow:0 0 0 28px rgba(88,224,208,.025),0 0 0 58px rgba(88,224,208,.02);
+      pointer-events:none;
+    }
+    .eyebrow { color:var(--cyan); font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; }
+    h1 { max-width:700px; margin:12px 0 12px; font-size:clamp(31px,5vw,54px); line-height:1.16; letter-spacing:-.04em; }
+    .hero p { max-width:650px; margin:0; color:#b4c8da; font-size:15px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:25px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:10px 16px; border:1px solid var(--line); border-radius:10px;
+      color:var(--text); background:rgba(255,255,255,.035); font-size:13px; font-weight:700;
+      transition:.2s ease;
+    }
+    .btn.primary { color:#04131e; border-color:transparent; background:linear-gradient(100deg,var(--cyan),var(--blue)); }
+    .btn:hover { transform:translateY(-2px); border-color:rgba(88,224,208,.5); }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:15px; margin:34px 0 15px; }
+    .section-head h2 { margin:0; font-size:20px; letter-spacing:-.02em; }
+    .section-head p { margin:0; color:var(--muted); font-size:12px; }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .card {
+      position:relative; min-height:185px; padding:19px; overflow:hidden;
+      border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(16,37,58,.96),rgba(10,27,43,.96));
+      transition:transform .2s,border-color .2s,background .2s;
+    }
+    .card:hover { transform:translateY(-4px); border-color:rgba(66,184,255,.48); background:linear-gradient(145deg,#12314c,#0b2034); }
+    .card:after { content:""; position:absolute; right:-26px; bottom:-42px; width:110px; height:110px; border:1px solid rgba(66,184,255,.12); border-radius:50%; }
+    .icon {
+      width:42px; height:42px; display:grid; place-items:center; margin-bottom:17px;
+      border-radius:12px; font-size:20px; background:rgba(66,184,255,.12); color:var(--blue);
+    }
+    .card:nth-child(2) .icon { color:var(--green); background:rgba(101,214,162,.11); }
+    .card:nth-child(3) .icon { color:var(--orange); background:rgba(255,184,107,.11); }
+    .card:nth-child(4) .icon { color:var(--purple); background:rgba(156,140,255,.12); }
+    .card h3 { margin:0 0 5px; font-size:16px; }
+    .card p { margin:0; color:var(--muted); font-size:12px; }
+    .card .arrow { position:absolute; top:20px; right:18px; color:#6f8ba5; font-size:18px; }
+    .lower { display:grid; grid-template-columns:1.25fr .75fr; gap:14px; margin-bottom:36px; }
+    .panel { padding:21px; border:1px solid var(--line); border-radius:17px; background:rgba(13,29,46,.82); }
+    .panel h3 { margin:0 0 15px; font-size:15px; }
+    .project-list { display:grid; gap:11px; }
+    .project {
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:12px 13px; border:1px solid rgba(148,184,215,.11); border-radius:11px; background:rgba(255,255,255,.02);
+    }
+    .project strong { display:block; font-size:13px; }
+    .project span { color:var(--muted); font-size:11px; }
+    .tag { flex:none; padding:4px 8px; border-radius:20px; color:var(--cyan); background:rgba(88,224,208,.09); font-size:10px; }
+    .quick-links { display:grid; gap:10px; }
+    .quick-links a { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); color:#c5d6e5; font-size:13px; }
+    .quick-links a:last-child { border:0; }
+    .quick-links a:hover { color:var(--cyan); }
+    .note { color:var(--muted); font-size:12px; }
+    footer { padding:20px 0 30px; border-top:1px solid var(--line); color:#71899f; font-size:11px; text-align:center; }
+    @media (max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) {
+      .shell { width:min(100% - 26px,1160px); }
+      .topbar { padding:15px 0; }
+      .top-link { font-size:11px; }
+      .hero { margin-top:20px; border-radius:18px; }
+      .grid { gap:10px; }
+      .card { min-height:165px; padding:15px; }
+      .lower { grid-template-columns:1fr; }
+      .section-head { align-items:start; flex-direction:column; }
+    }
+  </style>
 </head>
 <body>
-    <h1>我的工程学习资料库</h1>
-    <p>欢迎来到我的个人学习空间！</p>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-mark">⌘</span>
+        <span>ENGINEERING HUB<small>PERSONAL KNOWLEDGE BASE</small></span>
+      </a>
+      <a class="top-link" href="https://github.com/" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a>
+    </header>
 
-    <h2>学习方向</h2>
-    <ul>
-        <li>STM32 嵌入式开发</li>
-        <li>数字电子技术</li>
-        <li>模拟电子技术</li>
-        <li>信号与系统</li>
-    </ul>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">LEARN · BUILD · EXPLORE</div>
+        <h1>我的工程学习<br>资料库</h1>
+        <p>把知识整理成体系，把原理变成实践。这里记录嵌入式开发、电路分析、信号处理与个人工程项目的学习过程。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#learning">进入学习中心 <span>→</span></a>
+          <a class="btn" href="#projects">查看实践项目</a>
+        </div>
+      </section>
+
+      <section id="learning">
+        <div class="section-head">
+          <div><h2>学习中心 / Learning Areas</h2><p>按专业方向组织知识与交互式学习工具</p></div>
+          <span class="eyebrow">01 — KNOWLEDGE</span>
+        </div>
+        <div class="grid">
+          <!-- 将 href="#" 替换为对应网页路径，例如 href="STM32/timer.html" -->
+          <a class="card" href="#">
+            <span class="arrow">↗</span><div class="icon">⌁</div>
+            <h3>STM32 / 嵌入式</h3><p>定时器 · PWM · UART · I²C · EEPROM</p>
+          </a>
+          <a class="card" href="#">
+            <span class="arrow">↗</span><div class="icon">▦</div>
+            <h3>数字电子技术</h3><p>逻辑代数 · 组合逻辑 · 时序逻辑</p>
+          </a>
+          <a class="card" href="#">
+            <span class="arrow">↗</span><div class="icon">∿</div>
+            <h3>模拟电子技术</h3><p>放大电路 · 运算放大器 · 振荡电路</p>
+          </a>
+          <a class="card" href="#">
+            <span class="arrow">↗</span><div class="icon">〰</div>
+            <h3>信号与系统</h3><p>信号分析 · 系统响应 · 变换与采样</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="lower" id="projects">
+        <div>
+          <div class="section-head"><div><h2>实践项目 / Projects</h2><p>从原理理解走向动手实现</p></div></div>
+          <div class="panel">
+            <div class="project-list">
+              <div class="project"><div><strong>STM32 外设实验</strong><span>GPIO、定时器、PWM 与串口通信</span></div><span class="tag">进行中</span></div>
+              <div class="project"><div><strong>舵机控制与小车探索</strong><span>PWM 输出、电机驱动与系统调试</span></div><span class="tag">计划中</span></div>
+              <div class="project"><div><strong>电路原理实验记录</strong><span>数电、模电实验与测量分析</span></div><span class="tag">持续积累</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-head"><div><h2>常用入口 / Quick Access</h2><p>常用学习资源</p></div></div>
+          <div class="panel">
+            <div class="quick-links">
+              <a href="https://github.com/" target="_blank" rel="noopener">GitHub 仓库 <span>↗</span></a>
+              <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages 文档 <span>↗</span></a>
+              <a href="#learning">学习方向总览 <span>↓</span></a>
+            </div>
+            <p class="note">提示：后续可以把你的 HTML 可视化工具、实验记录和项目文档链接添加到这里。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>ENGINEERING LEARNING HUB · 持续学习，持续构建 · <span id="year"></span></footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
